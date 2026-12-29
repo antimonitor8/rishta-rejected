@@ -12,6 +12,7 @@
 <style>
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#5d1030;color:#fff6e0;font:600 17px/1.35 "Baloo 2",system-ui,sans-serif;color-scheme:dark;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#app{position:fixed;left:0;top:0;width:100%;height:100%;--w:100vw;transform-origin:0 0;overflow:hidden}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:800 18px/1 "Baloo 2",system-ui,sans-serif;border:0;color:#4a0a22;background:#ffc832;border-radius:12px;min-height:48px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #b56f0c}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #b56f0c}button:focus-visible{outline:3px solid #fff}
@@ -32,13 +33,13 @@ h1{font:400 clamp(44px,11vmin,92px)/.88 Modak,"Baloo 2",sans-serif;margin:0;colo
 #hud{position:fixed;inset:0;display:none;pointer-events:none;text-shadow:0 2px 4px #000a}
 #pos{position:absolute;left:16px;top:8px;font:400 58px/1 Modak,"Baloo 2";color:#ffc832}#pos small{font-size:24px;color:#fff6e0}
 #spd{position:absolute;right:16px;top:8px;font:800 38px/1 "Baloo 2";text-align:right}#spd small{font-size:15px}
-#route{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(38vw,420px);text-align:center;font-size:14px}
+#route{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(calc(var(--w)*0.38),420px);text-align:center;font-size:14px}
 .bar{height:10px;background:#0008;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#ffc832;transform-origin:0 50%}
 #me{position:absolute;left:16px;top:72px;width:130px;font-size:14px}#me .bar{margin-bottom:3px}#bk{background:#ff8a1f!important}
 #foe{position:absolute;right:16px;top:72px;width:150px;font-size:15px;text-align:right;opacity:0;transition:opacity .2s}#foe i{background:#ff4d5e}
 #msg{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);font:400 clamp(24px,6vmin,46px)/1 Modak,"Baloo 2";color:#ffc832;text-align:center;width:90%;text-shadow:0 3px 0 #a80f34,0 4px 14px #000}
-#taunt{position:absolute;left:50%;top:50px;font-size:15px;transform:translateX(-50%);background:#fff6e0;color:#4a0a22;text-shadow:none;border-radius:12px;padding:4px 14px;opacity:0;transition:opacity .2s;width:max-content;max-width:44vw}
-@media(orientation:portrait){#taunt{top:182px;max-width:86vw}}
+#taunt{position:absolute;left:50%;top:50px;font-size:15px;transform:translateX(-50%);background:#fff6e0;color:#4a0a22;text-shadow:none;border-radius:12px;padding:4px 14px;opacity:0;transition:opacity .2s;width:max-content;max-width:calc(var(--w)*0.44)}
+.tall #taunt{top:182px;max-width:calc(var(--w)*0.86)}
 #touch{position:absolute;inset:0;display:none}
 .t{position:absolute;pointer-events:auto;touch-action:none;display:grid;place-items:center;border-radius:50%;background:#5d1030a8;border:3px solid #ffc832;color:#fff6e0;font:800 15px/1 "Baloo 2";text-shadow:none}
 .t.hit{background:#ffc832;color:#4a0a22}
@@ -52,14 +53,14 @@ h1{font:400 clamp(44px,11vmin,92px)/.88 Modak,"Baloo 2",sans-serif;margin:0;colo
 #lines{position:absolute;inset:0;display:none;background:repeating-conic-gradient(from 3deg at 50% 46%,#fff0 0 3.1deg,#ffffffa0 3.25deg 3.5deg,#fff0 3.7deg 7.4deg,#ffe2a080 7.6deg 7.75deg,#fff0 8deg 11deg);-webkit-mask:radial-gradient(ellipse at 50% 46%,#0000 36%,#000 78%);mask:radial-gradient(ellipse at 50% 46%,#0000 36%,#000 78%)}
 #lean{display:none;position:absolute;left:50%;bottom:16px;width:136px;height:20px;margin-left:-68px;border-radius:10px;background:#5d1030a8;border:2px solid #ffc832}#dot{position:absolute;left:58px;top:0;width:16px;height:16px;border-radius:50%;background:#ffc832}
 .tilt #lean{display:block}.tilt #steer{display:none}.tilt #bBrake{bottom:20px;width:88px;height:88px;font-size:17px}.tilt #bHorn{left:112px;bottom:20px;width:70px;height:70px}
-@media(orientation:portrait){.tilt #lean{bottom:226px}}
-#rm{position:absolute;left:50%;top:46px;transform:translateX(-50%);width:min(50vw,400px);text-align:center;font-size:15px;font-weight:800}#rm .bar{height:20px;border:3px solid #ffc832;border-radius:12px;background:#3a0820d0}#rf{transform:scaleX(0);background:repeating-linear-gradient(90deg,#ff8a1f 0 12px,#ffd21f 12px 24px,#ff4f86 24px 36px)!important}#rm.hot .bar{border-color:#fff;box-shadow:0 0 0 4px #ff2d5a88,0 0 26px 6px #ff2d5a}
+.tall.tilt #lean{bottom:226px}
+#rm{position:absolute;left:50%;top:46px;transform:translateX(-50%);width:min(calc(var(--w)*0.5),400px);text-align:center;font-size:15px;font-weight:800}#rm .bar{height:20px;border:3px solid #ffc832;border-radius:12px;background:#3a0820d0}#rf{transform:scaleX(0);background:repeating-linear-gradient(90deg,#ff8a1f 0 12px,#ffd21f 12px 24px,#ff4f86 24px 36px)!important}#rm.hot .bar{border-color:#fff;box-shadow:0 0 0 4px #ff2d5a88,0 0 26px 6px #ff2d5a}
 #taunt{top:102px!important}#msg{top:42%!important}#msg.warn{width:max-content;max-width:92%;color:#fff;background:#c3123fe6;border:3px solid #fff;border-radius:14px;padding:8px 22px 6px}
-@media(orientation:portrait){#rm{top:182px;width:80vw}#taunt{top:240px!important}#msg{top:36%!important}}
+.tall #rm{top:182px;width:calc(var(--w)*0.8)}.tall #taunt{top:240px!important}.tall #msg{top:36%!important}
 #pause{position:absolute;right:16px;top:126px;pointer-events:auto;min-height:44px;padding:8px 14px;font-size:14px;opacity:.85}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#5d1030}
 </style></head><body>
-<canvas id="c"></canvas>
+<div id="app"><canvas id="c"></canvas>
 <div id="hud"><div id="lines"></div><div id="pos"></div><div id="spd"></div>
 <div id="route"><div id="rname"></div><div class="bar"><i id="prog"></i></div></div>
 <div id="rm"><span>Rishta meter</span><div class="bar"><i id="rf"></i></div></div>
@@ -74,6 +75,7 @@ h1{font:400 clamp(44px,11vmin,92px)/.88 Modak,"Baloo 2",sans-serif;margin:0;colo
 <div class="row"><button id="play">Ride</button><button id="sty" class="alt">Story</button><button id="ctl" class="alt">Controls</button><button id="garage" class="alt">Routes and bikes</button><button id="stc" class="alt" style="display:none">Steering: buttons</button><button id="snd" class="alt">Sound: on</button></div></div>
 <div id="panel" class="screen"><div id="box"></div></div>
 <div id="load"><h1>Rishta<br>Rejected</h1><p id="lt">Muting the family WhatsApp group…</p></div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="models.js"></script>
