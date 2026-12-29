@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rishta Rejected</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Eight boys want to marry Aloo. Aloo wants her weekends back.">
+<meta property="og:type" content="website"><meta property="og:title" content="Rishta Rejected">
+<meta property="og:description" content="Eight boys want to marry Aloo. Aloo wants her weekends back. Dodge the varmala, win the race.">
+<meta property="og:url" content="https://antimonitor8.github.io/rishta-rejected/"><meta property="og:image" content="https://antimonitor8.github.io/rishta-rejected/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Rishta Rejected is an original 3D motorcycle combat racing game for phone and laptop. You ride as Aloo, who would rather stay single, and outrun eight hopeful suitors who each want to put a varmala on you through five Mumbai and Thane routes, punching, kicking, stealing lathis from traffic cops and firing nitro to win back her free time. Colourful low-poly arcade look.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Modak&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#5d1030;color:#fff6e0;font:600 17px/1.35 "Baloo 2",system-ui,sans-serif;color-scheme:dark;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:800 18px/1 "Baloo 2",system-ui,sans-serif;border:0;color:#4a0a22;background:#ffc832;border-radius:12px;min-height:48px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #b56f0c}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b56f0c}button:focus-visible{outline:3px solid #fff}
+button.alt{background:#fff6e0;box-shadow:0 4px 0 #b9a47c}button:disabled{opacity:.5}
+.screen{position:fixed;inset:0;display:none;overflow:auto;touch-action:pan-y;padding:max(16px,env(safe-area-inset-top)) 20px 20px}
+.on{display:flex!important}
+#title{flex-direction:column;justify-content:space-between;align-items:flex-start;background:linear-gradient(#5d1030cc,#5d103000 45%,#5d1030dd)}
+h1{font:400 clamp(44px,11vmin,92px)/.88 Modak,"Baloo 2",sans-serif;margin:0;color:#ffc832;text-shadow:0 4px 0 #a80f34,0 8px 18px #0006}
+#title p{margin:10px 0 0;max-width:34ch;text-shadow:0 1px 6px #000}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#panel{align-items:center;justify-content:center;background:#5d1030cc}
+#box{width:min(760px,100%);margin:auto;background:#7d1540;border:3px solid #ffc832;border-radius:18px;padding:18px 20px}
+#box h2{font:400 clamp(32px,8vmin,52px)/1 Modak,"Baloo 2";margin:0 0 6px;color:#ffc832}#box p{margin:4px 0 12px}
+.list{display:grid;gap:8px;margin:10px 0 16px}.list>div,.list>button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#5d1030;color:#fff6e0;padding:8px 14px;border-radius:10px;box-shadow:none;font:600 17px/1.25 "Baloo 2"}
+.list .me{background:#ffc832;color:#4a0a22}.list button{min-height:52px}
+[hidden]{display:none!important}#panel.win{background:none;align-items:flex-end;padding-bottom:12px}#panel.win #box{margin:auto auto 0;background:#7d1540e8;padding:12px 18px}#panel.win p{margin:2px 0 8px;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 18px}
+#hud{position:fixed;inset:0;display:none;pointer-events:none;text-shadow:0 2px 4px #000a}
+#pos{position:absolute;left:16px;top:8px;font:400 58px/1 Modak,"Baloo 2";color:#ffc832}#pos small{font-size:24px;color:#fff6e0}
+#spd{position:absolute;right:16px;top:8px;font:800 38px/1 "Baloo 2";text-align:right}#spd small{font-size:15px}
+#route{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(38vw,420px);text-align:center;font-size:14px}
+.bar{height:10px;background:#0008;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#ffc832;transform-origin:0 50%}
+#me{position:absolute;left:16px;top:72px;width:130px;font-size:14px}#me .bar{margin-bottom:3px}#bk{background:#ff8a1f!important}
+#foe{position:absolute;right:16px;top:72px;width:150px;font-size:15px;text-align:right;opacity:0;transition:opacity .2s}#foe i{background:#ff4d5e}
+#msg{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);font:400 clamp(24px,6vmin,46px)/1 Modak,"Baloo 2";color:#ffc832;text-align:center;width:90%;text-shadow:0 3px 0 #a80f34,0 4px 14px #000}
+#taunt{position:absolute;left:50%;top:50px;font-size:15px;transform:translateX(-50%);background:#fff6e0;color:#4a0a22;text-shadow:none;border-radius:12px;padding:4px 14px;opacity:0;transition:opacity .2s;width:max-content;max-width:44vw}
+@media(orientation:portrait){#taunt{top:182px;max-width:86vw}}
+#touch{position:absolute;inset:0;display:none}
+.t{position:absolute;pointer-events:auto;touch-action:none;display:grid;place-items:center;border-radius:50%;background:#5d1030a8;border:3px solid #ffc832;color:#fff6e0;font:800 15px/1 "Baloo 2";text-shadow:none}
+.t.hit{background:#ffc832;color:#4a0a22}
+#steer{left:14px;bottom:18px;width:190px;height:96px;border-radius:48px;grid-template-columns:1fr 1fr}
+#steer b{width:0;height:0;border:17px solid transparent}#steer b:first-child{border-right-color:#ffc832;margin-right:17px}#steer b:last-child{border-left-color:#ffc832;margin-left:17px}#steer b.hit{filter:brightness(2)}
+#bPunch{right:92px;bottom:18px;width:88px;height:88px;font-size:17px}#bKick{right:12px;bottom:58px;width:74px;height:74px}#bBack{right:98px;bottom:114px;width:74px;height:74px;font-size:13px}
+#bBrake{left:14px;bottom:124px;width:62px;height:62px;font-size:13px}#bHorn{left:86px;bottom:124px;width:62px;height:62px;font-size:13px}
+#bNos{right:14px;bottom:142px;width:68px;height:68px;font-size:15px;opacity:.45}#bNos.rdy{opacity:1;background:#e2560f;border-color:#fff1b8;color:#fff;box-shadow:0 0 0 6px #ff6a1a55,0 0 28px 8px #ff8a2acc}
+#nos{position:absolute;left:16px;top:138px;width:130px;font-size:14px}#nb{transform:scaleX(0);background:linear-gradient(90deg,#2f6bff,#ff7a1a,#ffe27a)!important}
+#msg.nos{width:max-content;max-width:94%;background:#7a0f1ee6;border:3px solid #ffc832;border-radius:16px;padding:10px 24px 8px;color:#ffe27a;text-shadow:0 3px 0 #d3121f;box-shadow:0 0 30px #ff7a1a}
+#lines{position:absolute;inset:0;display:none;background:repeating-conic-gradient(from 3deg at 50% 46%,#fff0 0 3.1deg,#ffffffa0 3.25deg 3.5deg,#fff0 3.7deg 7.4deg,#ffe2a080 7.6deg 7.75deg,#fff0 8deg 11deg);-webkit-mask:radial-gradient(ellipse at 50% 46%,#0000 36%,#000 78%);mask:radial-gradient(ellipse at 50% 46%,#0000 36%,#000 78%)}
+#lean{display:none;position:absolute;left:50%;bottom:16px;width:136px;height:20px;margin-left:-68px;border-radius:10px;background:#5d1030a8;border:2px solid #ffc832}#dot{position:absolute;left:58px;top:0;width:16px;height:16px;border-radius:50%;background:#ffc832}
+.tilt #lean{display:block}.tilt #steer{display:none}.tilt #bBrake{bottom:20px;width:88px;height:88px;font-size:17px}.tilt #bHorn{left:112px;bottom:20px;width:70px;height:70px}
+@media(orientation:portrait){.tilt #lean{bottom:226px}}
+#rm{position:absolute;left:50%;top:46px;transform:translateX(-50%);width:min(50vw,400px);text-align:center;font-size:15px;font-weight:800}#rm .bar{height:20px;border:3px solid #ffc832;border-radius:12px;background:#3a0820d0}#rf{transform:scaleX(0);background:repeating-linear-gradient(90deg,#ff8a1f 0 12px,#ffd21f 12px 24px,#ff4f86 24px 36px)!important}#rm.hot .bar{border-color:#fff;box-shadow:0 0 0 4px #ff2d5a88,0 0 26px 6px #ff2d5a}
+#taunt{top:102px!important}#msg{top:42%!important}#msg.warn{width:max-content;max-width:92%;color:#fff;background:#c3123fe6;border:3px solid #fff;border-radius:14px;padding:8px 22px 6px}
+@media(orientation:portrait){#rm{top:182px;width:80vw}#taunt{top:240px!important}#msg{top:36%!important}}
+#pause{position:absolute;right:16px;top:126px;pointer-events:auto;min-height:44px;padding:8px 14px;font-size:14px;opacity:.85}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#5d1030}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="lines"></div><div id="pos"></div><div id="spd"></div>
+<div id="route"><div id="rname"></div><div class="bar"><i id="prog"></i></div></div>
+<div id="rm"><span>Rishta meter</span><div class="bar"><i id="rf"></i></div></div>
+<div id="me">Bike<div class="bar"><i id="bk"></i></div><span id="wpn"></span></div>
+<div id="foe"><span id="fname"></span><div class="bar"><i id="fhp"></i></div></div>
+<div id="nos">Nitro<div class="bar"><i id="nb"></i></div></div>
+<div id="msg"></div><div id="taunt"></div>
+<div id="touch"><div class="t" id="steer"><b></b><b></b></div><div id="lean"><i id="dot"></i></div><div class="t" id="bBrake">Brake</div><div class="t" id="bHorn">Horn</div>
+<div class="t" id="bPunch">Punch</div><div class="t" id="bBack">Backhand</div><div class="t" id="bKick">Kick</div><div class="t" id="bNos">Nitro</div></div>
+<button id="pause" class="alt">Pause</button></div>
+<div id="title" class="screen"><div><h1>Rishta<br>Rejected</h1><p>Eight boys want to marry Aloo. Aloo wants her weekends back.</p></div>
+<div class="row"><button id="play">Ride</button><button id="sty" class="alt">Story</button><button id="ctl" class="alt">Controls</button><button id="garage" class="alt">Routes and bikes</button><button id="stc" class="alt" style="display:none">Steering: buttons</button><button id="snd" class="alt">Sound: on</button></div></div>
+<div id="panel" class="screen"><div id="box"></div></div>
+<div id="load"><h1>Rishta<br>Rejected</h1><p id="lt">Muting the family WhatsApp group…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="models.js"></script>
+<script src="game.js"></script>
+</body></html>
